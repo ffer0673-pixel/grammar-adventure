@@ -1,0 +1,1678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>GRAMMAR ADVENTURE: Let's Explore Parts of Speech! (Jungle Quest Edition)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Fredoka (playful display headers) & Nunito (clean readable body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Fredoka', 'sans-serif'],
+            sans: ['Nunito', 'sans-serif'],
+          },
+          colors: {
+            jungleDark: '#064E3B',
+            jungleEmerald: '#059669',
+            safariGold: '#FACC15',
+            coralPink: '#FB7185',
+            royalPurple: '#7C3AED',
+            lagoonBlue: '#0EA5E9',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* ==========================================================================
+       GOOGLE SITES EMBED & RESPONSIVE VIEWPORT OPTIMIZATIONS
+       Prevents double scrollbars, horizontal clipping, and fits cleanly in frames
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow-x: hidden;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 255, 255, 0.35) transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100dvh;
+      font-family: 'Nunito', sans-serif;
+      background: radial-gradient(circle at top right, #10B981 0%, #047857 38%, #1E1B4B 100%);
+      overflow-x: hidden;
+      overflow-y: auto;
+      user-select: none;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .embed-shell {
+      width: 100%;
+      max-width: 1024px;
+      margin: 0 auto;
+      padding: clamp(0.5rem, 1.5vw, 1rem);
+      flex: 1 0 auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .embed-card {
+      padding: clamp(1rem, 2.5vw, 2rem);
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Playful Safari Animations */
+    @keyframes swing {
+      0%, 100% { transform: rotate(-4deg) translateY(0px); }
+      50% { transform: rotate(4deg) translateY(-8px); }
+    }
+    @keyframes floatLeaf {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(12px) rotate(8deg); }
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.92); opacity: 0; }
+      75% { transform: scale(1.02); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+    @keyframes trophyPulse {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      25% { transform: scale(1.08) rotate(-4deg); }
+      75% { transform: scale(1.08) rotate(4deg); }
+    }
+    @keyframes championGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(250, 204, 21, 0.75); }
+      50% { box-shadow: 0 0 22px 6px rgba(250, 204, 21, 0.45); }
+    }
+
+    .animate-swing { animation: swing 4s ease-in-out infinite; }
+    .animate-leaf { animation: floatLeaf 5.5s ease-in-out infinite; }
+    .animate-pop { animation: popIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .animate-shake { animation: shake 0.4s ease-in-out; }
+    .animate-trophy { animation: trophyPulse 1.8s ease-in-out infinite; }
+    .animate-glow { animation: championGlow 2s infinite; }
+
+    /* Tactile 3D Arcade Buttons */
+    .btn-3d {
+      transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s ease;
+    }
+    .btn-3d:active:not(:disabled) {
+      transform: translateY(3px);
+    }
+    .btn-gold {
+      background: linear-gradient(180deg, #FEF08A 0%, #FACC15 100%);
+      box-shadow: 0 5px 0 #CA8A04, 0 8px 16px rgba(0, 0, 0, 0.28);
+      color: #422006;
+    }
+    .btn-gold:active:not(:disabled) {
+      box-shadow: 0 2px 0 #CA8A04, 0 4px 8px rgba(0, 0, 0, 0.25);
+    }
+
+    .btn-purple {
+      background: linear-gradient(180deg, #A78BFA 0%, #7C3AED 100%);
+      box-shadow: 0 5px 0 #4C1D95, 0 8px 16px rgba(0, 0, 0, 0.28);
+      color: #FFFFFF;
+    }
+    .btn-purple:active:not(:disabled) {
+      box-shadow: 0 2px 0 #4C1D95, 0 4px 8px rgba(0, 0, 0, 0.25);
+    }
+
+    .btn-coral {
+      background: linear-gradient(180deg, #FDA4AF 0%, #F43F5E 100%);
+      box-shadow: 0 5px 0 #9F1239, 0 8px 16px rgba(0, 0, 0, 0.28);
+      color: #FFFFFF;
+    }
+    .btn-coral:active:not(:disabled) {
+      box-shadow: 0 2px 0 #9F1239, 0 4px 8px rgba(0, 0, 0, 0.25);
+    }
+
+    .btn-lagoon {
+      background: linear-gradient(180deg, #38BDF8 0%, #0284C7 100%);
+      box-shadow: 0 5px 0 #075985, 0 8px 16px rgba(0, 0, 0, 0.28);
+      color: #FFFFFF;
+    }
+    .btn-lagoon:active:not(:disabled) {
+      box-shadow: 0 2px 0 #075985, 0 4px 8px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Interactive Option Cards */
+    .option-card {
+      transition: all 0.15s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .option-card:hover:not(:disabled) {
+      transform: translateY(-2px) scale(1.01);
+      filter: brightness(1.05);
+    }
+    .option-card:active:not(:disabled) {
+      transform: translateY(2px) scale(0.99);
+    }
+
+    /* Confetti Overlay */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 100;
+    }
+
+    /* Slim Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.3);
+      border-radius: 999px;
+    }
+
+    @media (max-height: 680px) {
+      .mascot-compact {
+        width: 5.5rem !important;
+        height: 5.5rem !important;
+      }
+      .compact-hide-short {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="text-white antialiased selection:bg-safariGold selection:text-emerald-950">
+
+  <!-- Confetti Canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Decorative Jungle & Island Floating Silhouettes -->
+  <div class="fixed inset-0 overflow-hidden pointer-events-none z-0 opacity-25">
+    <div class="absolute top-6 left-8 w-24 h-24 rounded-full bg-safariGold blur-2xl animate-leaf"></div>
+    <div class="absolute top-1/2 right-6 w-32 h-32 rounded-full bg-royalPurple blur-2xl animate-swing"></div>
+    <div class="absolute bottom-8 left-1/3 w-28 h-28 rounded-full bg-coralPink blur-2xl animate-leaf"></div>
+    <!-- Tropical Leaf Icons -->
+    <svg class="absolute top-16 right-16 w-12 h-12 text-emerald-300 animate-leaf" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8Z"/>
+    </svg>
+    <svg class="absolute bottom-20 left-12 w-12 h-12 text-safariGold animate-swing" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/>
+    </svg>
+  </div>
+
+  <!-- Top Navigation Header -->
+  <header class="relative z-20 w-full max-w-5xl mx-auto px-3 sm:px-4 pt-2.5 pb-1 flex flex-wrap items-center justify-between gap-2">
+    <button onclick="navigateTo('welcome')" class="flex items-center gap-2 bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 px-3 py-1.5 rounded-xl transition cursor-pointer">
+      <span class="text-xl">🧭</span>
+      <span class="font-display font-bold text-sm sm:text-base tracking-wide text-safariGold">GRAMMAR ADVENTURE</span>
+    </button>
+
+    <div class="flex items-center gap-1.5 sm:gap-2">
+      <button onclick="navigateTo('learn')" class="bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold flex items-center gap-1.5 transition cursor-pointer">
+        <span>🗺️</span>
+        <span>Field Guide</span>
+      </button>
+      <button onclick="navigateTo('leaderboard')" class="bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold flex items-center gap-1.5 transition cursor-pointer">
+        <span>🏆</span>
+        <span class="hidden sm:inline">Leaderboard</span>
+      </button>
+      <button id="sound-toggle-btn" onclick="toggleSound()" aria-label="Toggle Sound" class="bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 px-2.5 py-1.5 rounded-xl text-sm sm:text-base transition cursor-pointer" title="Toggle Sound Effects">
+        🔊
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content Shell -->
+  <main id="app-container" class="relative z-10 embed-shell">
+
+    <!-- ==================== 1. WELCOME PAGE ==================== -->
+    <section id="view-welcome" class="animate-pop w-full">
+      <div class="bg-white/10 backdrop-blur-lg border-2 border-white/25 rounded-3xl embed-card shadow-2xl text-center">
+        <!-- Custom Cartoon Safari Monkey Explorer Mascot (SVG) -->
+        <div class="flex justify-center mb-2">
+          <div class="relative w-28 h-28 sm:w-36 sm:h-36 mascot-compact animate-swing">
+            <svg viewBox="0 0 200 200" class="w-full h-full drop-shadow-xl">
+              <!-- Tropical Sun Halo -->
+              <circle cx="100" cy="100" r="88" fill="#FACC15" opacity="0.22"/>
+              <circle cx="100" cy="100" r="70" fill="#38BDF8" opacity="0.25"/>
+              <!-- Monkey Ears -->
+              <circle cx="48" cy="96" r="20" fill="#92400E"/>
+              <circle cx="48" cy="96" r="11" fill="#FDE68A"/>
+              <circle cx="152" cy="96" r="20" fill="#92400E"/>
+              <circle cx="152" cy="96" r="11" fill="#FDE68A"/>
+              <!-- Monkey Head -->
+              <circle cx="100" cy="98" r="46" fill="#78350F"/>
+              <!-- Face Mask -->
+              <ellipse cx="100" cy="108" rx="34" ry="28" fill="#FDE68A"/>
+              <circle cx="85" cy="90" r="16" fill="#FDE68A"/>
+              <circle cx="115" cy="90" r="16" fill="#FDE68A"/>
+              <!-- Safari Explorer Pith Helmet -->
+              <path d="M54 66 Q100 32 146 66 Z" fill="#FEF08A" stroke="#CA8A04" stroke-width="3"/>
+              <ellipse cx="100" cy="67" rx="54" ry="10" fill="#FACC15" stroke="#CA8A04" stroke-width="3"/>
+              <rect x="64" y="57" width="72" height="7" rx="3" fill="#059669"/>
+              <!-- Happy Sparkly Eyes -->
+              <circle cx="85" cy="90" r="8" fill="#1E1B4B"/>
+              <circle cx="115" cy="90" r="8" fill="#1E1B4B"/>
+              <circle cx="88" cy="87" r="3" fill="#FFFFFF"/>
+              <circle cx="118" cy="87" r="3" fill="#FFFFFF"/>
+              <!-- Cute Rosy Cheeks -->
+              <ellipse cx="72" cy="104" rx="6" ry="4" fill="#FB7185" opacity="0.7"/>
+              <ellipse cx="128" cy="104" rx="6" ry="4" fill="#FB7185" opacity="0.7"/>
+              <!-- Big Cheerful Smile -->
+              <path d="M84 112 Q100 128 116 112" stroke="#78350F" stroke-width="4" stroke-linecap="round" fill="none"/>
+              <!-- Explorer Vest & Map Scroll -->
+              <path d="M62 142 Q100 135 138 142 L145 174 L55 174 Z" fill="#059669"/>
+              <rect x="65" y="148" width="70" height="22" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="2.5"/>
+              <text x="100" y="163" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="12" font-weight="bold" fill="#92400E">NOUN QUEST</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Greeting Badge -->
+        <div class="inline-block bg-royalPurple text-white font-extrabold text-[11px] sm:text-xs uppercase tracking-widest px-4 py-1 rounded-full mb-2 shadow-md border border-white/20">
+          🌴 Welcome to Grammar Adventure! 🌴
+        </div>
+
+        <h1 class="font-display text-2xl sm:text-4xl md:text-5xl font-bold leading-tight text-white drop-shadow-md mb-2">
+          GRAMMAR ADVENTURE:<br />
+          <span class="text-safariGold">Let's Explore Parts of Speech!</span>
+        </h1>
+
+        <p class="text-emerald-50 text-sm sm:text-base max-w-2xl mx-auto mb-4 sm:mb-5 font-semibold">
+          Join our Jungle Quest to master <span class="text-safariGold font-extrabold">Parts of Speech</span>, <span class="text-pink-200 font-extrabold">Proper Nouns</span>, <span class="text-sky-200 font-extrabold">Common Nouns</span>, and <span class="text-amber-200 font-extrabold">Collective Nouns</span>!
+        </p>
+
+        <!-- Player Name Input Card -->
+        <div class="max-w-md mx-auto bg-black/20 border border-white/25 rounded-2xl p-3.5 sm:p-4 mb-5 shadow-inner">
+          <label for="player-name-input" class="block text-left text-xs font-extrabold text-safariGold uppercase tracking-wider mb-1.5">
+            🧭 Enter Your Explorer Name:
+          </label>
+          <input
+            id="player-name-input"
+            type="text"
+            maxlength="20"
+            placeholder="Type your name (e.g., Maya, Kevin, Rina)..."
+            class="w-full bg-white text-emerald-950 font-extrabold text-base sm:text-lg px-4 py-2.5 sm:py-3 rounded-xl border-4 border-transparent focus:border-safariGold focus:outline-none placeholder:text-gray-400 shadow-md"
+            onkeydown="if(event.key==='Enter') handleStartGame()"
+          />
+          <p id="name-error-msg" class="hidden text-left text-xs font-extrabold text-safariGold mt-1.5">
+            ⚠️ Please enter your explorer name before starting the quest!
+          </p>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <button onclick="handleStartGame()" class="btn-3d btn-gold w-full sm:w-auto px-7 py-3.5 rounded-2xl font-display font-bold text-lg sm:text-xl tracking-wide flex items-center justify-center gap-2 cursor-pointer">
+            <span>START GAME</span>
+            <span class="text-xl">🌴</span>
+          </button>
+
+          <button onclick="handleLearnFirst()" class="btn-3d btn-purple w-full sm:w-auto px-6 py-3.5 rounded-2xl font-display font-bold text-base sm:text-lg tracking-wide flex items-center justify-center gap-2 cursor-pointer">
+            <span>STUDY FIELD GUIDE</span>
+            <span class="text-lg">🗺️</span>
+          </button>
+
+          <button onclick="navigateTo('leaderboard')" class="btn-3d btn-coral w-full sm:w-auto px-6 py-3.5 rounded-2xl font-display font-bold text-base sm:text-lg tracking-wide flex items-center justify-center gap-2 cursor-pointer">
+            <span>LEADERBOARD</span>
+            <span class="text-lg">🏆</span>
+          </button>
+        </div>
+
+        <!-- Feature Badges -->
+        <div class="compact-hide-short mt-5 pt-4 border-t border-white/15 grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs font-bold text-emerald-50">
+          <div class="bg-white/10 rounded-xl p-2 flex items-center justify-center gap-1.5">
+            <span>🎯</span> <span>20 Shuffled Questions</span>
+          </div>
+          <div class="bg-white/10 rounded-xl p-2 flex items-center justify-center gap-1.5">
+            <span>⚡</span> <span>Speed & Streak Points</span>
+          </div>
+          <div class="bg-white/10 rounded-xl p-2 flex items-center justify-center gap-1.5">
+            <span>🧩</span> <span>5 Interactive Modes</span>
+          </div>
+          <div class="bg-white/10 rounded-xl p-2 flex items-center justify-center gap-1.5">
+            <span>👑</span> <span>Live Hall of Fame</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. LEARNING SECTION ==================== -->
+    <section id="view-learn" class="hidden animate-pop w-full">
+      <div class="bg-white/10 backdrop-blur-lg border-2 border-white/25 rounded-3xl embed-card shadow-2xl">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <div>
+            <span class="inline-block bg-safariGold text-emerald-950 text-[11px] font-black uppercase tracking-wider px-3 py-0.5 rounded-full mb-1">
+              🗺️ Explorer Field Guide
+            </span>
+            <h2 class="font-display text-xl sm:text-3xl font-bold text-white">
+              Parts of Speech & Noun Treasures
+            </h2>
+          </div>
+          <button onclick="handleStartGameFromLearn()" class="btn-3d btn-gold px-5 py-2.5 rounded-2xl font-display font-bold text-base sm:text-lg flex items-center justify-center gap-2 cursor-pointer shrink-0">
+            <span>START QUIZ</span>
+            <span>🎮</span>
+          </button>
+        </div>
+
+        <!-- Topic Tabs -->
+        <div class="flex flex-wrap gap-1.5 sm:gap-2 mb-4" id="lesson-tabs">
+          <button onclick="selectLessonTab(0)" class="lesson-tab-btn px-3 py-2 rounded-xl font-extrabold text-xs sm:text-sm transition cursor-pointer bg-safariGold text-emerald-950 shadow-md" data-tab="0">
+            1. Parts of Speech
+          </button>
+          <button onclick="selectLessonTab(1)" class="lesson-tab-btn px-3 py-2 rounded-xl font-extrabold text-xs sm:text-sm transition cursor-pointer bg-white/15 text-white hover:bg-white/25" data-tab="1">
+            2. Nouns
+          </button>
+          <button onclick="selectLessonTab(2)" class="lesson-tab-btn px-3 py-2 rounded-xl font-extrabold text-xs sm:text-sm transition cursor-pointer bg-white/15 text-white hover:bg-white/25" data-tab="2">
+            3. Proper Nouns
+          </button>
+          <button onclick="selectLessonTab(3)" class="lesson-tab-btn px-3 py-2 rounded-xl font-extrabold text-xs sm:text-sm transition cursor-pointer bg-white/15 text-white hover:bg-white/25" data-tab="3">
+            4. Common Nouns
+          </button>
+          <button onclick="selectLessonTab(4)" class="lesson-tab-btn px-3 py-2 rounded-xl font-extrabold text-xs sm:text-sm transition cursor-pointer bg-white/15 text-white hover:bg-white/25" data-tab="4">
+            5. Collective Nouns
+          </button>
+        </div>
+
+        <!-- Lesson Card Display Area -->
+        <div id="lesson-content-box" class="bg-white text-slate-800 rounded-2xl sm:rounded-3xl p-4 sm:p-6 shadow-xl">
+          <!-- Rendered dynamically -->
+        </div>
+
+        <!-- Lesson Navigation Footer -->
+        <div class="mt-4 flex items-center justify-between gap-3">
+          <button id="prev-lesson-btn" onclick="changeLessonTab(-1)" class="bg-white/15 hover:bg-white/25 disabled:opacity-40 px-4 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm transition cursor-pointer">
+            ⬅️ Previous
+          </button>
+          <div class="text-xs sm:text-sm font-extrabold text-safariGold" id="lesson-indicator">Topic 1 of 5</div>
+          <button id="next-lesson-btn" onclick="changeLessonTab(1)" class="bg-white/15 hover:bg-white/25 px-4 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm transition cursor-pointer">
+            Next ➡️
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. QUIZ GAME SECTION ==================== -->
+    <section id="view-quiz" class="hidden w-full">
+      <!-- Top HUD: Progress, Streak, Score, Timer -->
+      <div class="bg-black/25 backdrop-blur-md border border-white/20 rounded-2xl p-3 sm:p-3.5 mb-3 shadow-lg">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <!-- Question Counter & Type Badge -->
+          <div class="flex items-center gap-2">
+            <span id="quiz-progress-text" class="bg-emerald-950/80 text-safariGold font-display font-bold px-3 py-1 rounded-xl text-xs sm:text-sm border border-white/15">
+              Question 1 / 20
+            </span>
+            <span id="quiz-type-badge" class="bg-royalPurple text-white font-extrabold text-[11px] sm:text-xs uppercase tracking-wider px-2.5 py-1 rounded-xl shadow">
+              Multiple Choice
+            </span>
+          </div>
+
+          <!-- Streak & Score -->
+          <div class="flex items-center gap-2 sm:gap-3">
+            <div id="streak-badge" class="flex items-center gap-1 bg-amber-500/30 border border-amber-300/40 px-2.5 py-1 rounded-xl text-xs sm:text-sm font-extrabold text-amber-200 transition-transform">
+              <span>🔥</span>
+              <span id="streak-count">0</span>
+            </div>
+            <div class="flex items-center gap-1.5 bg-sky-500/30 border border-sky-300/40 px-3 py-1 rounded-xl text-xs sm:text-sm font-extrabold text-sky-200">
+              <span>💎</span>
+              <span id="live-score">0</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Question Progress Bar -->
+        <div class="w-full h-2 bg-black/40 rounded-full overflow-hidden mb-1.5">
+          <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-safariGold via-coralPink to-lagoonBlue transition-all duration-300 rounded-full" style="width: 5%"></div>
+        </div>
+
+        <!-- Countdown Timer Bar -->
+        <div class="flex items-center gap-2">
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-100 shrink-0">⏱️ Timer:</span>
+          <div class="w-full h-2.5 bg-black/40 rounded-full overflow-hidden p-0.5">
+            <div id="timer-bar" class="h-full bg-emerald-400 rounded-full transition-all duration-100" style="width: 100%"></div>
+          </div>
+          <span id="timer-seconds" class="font-display font-bold text-xs sm:text-sm text-safariGold w-7 text-right shrink-0">20s</span>
+        </div>
+      </div>
+
+      <!-- Question Card -->
+      <div id="question-card" class="bg-white text-slate-900 rounded-3xl p-4 sm:p-7 shadow-2xl border-4 border-white/70 animate-pop">
+        <div class="text-center mb-4 sm:mb-5">
+          <p id="question-instruction" class="text-[11px] sm:text-xs font-extrabold uppercase tracking-widest text-jungleEmerald mb-1">
+            Choose the best answer
+          </p>
+          <h2 id="question-text" class="font-display text-lg sm:text-2xl md:text-3xl font-bold text-slate-900 leading-snug">
+            Loading question...
+          </h2>
+        </div>
+
+        <!-- Dynamic Answer Area -->
+        <div id="answer-area" class="w-full"></div>
+      </div>
+
+      <!-- Interactive Feedback Banner -->
+      <div id="feedback-banner" class="hidden mt-3 rounded-2xl sm:rounded-3xl p-4 sm:p-5 shadow-2xl border-4 animate-pop">
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div class="flex items-start gap-3 text-left">
+            <div id="feedback-icon" class="text-3xl sm:text-4xl shrink-0">🎉</div>
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-0.5">
+                <h3 id="feedback-title" class="font-display text-xl sm:text-2xl font-bold">
+                  Awesome! You're Correct!
+                </h3>
+                <span id="feedback-points" class="bg-white/25 px-2.5 py-0.5 rounded-full text-xs sm:text-sm font-black">
+                  +850 pts
+                </span>
+              </div>
+              <p id="feedback-explanation" class="text-xs sm:text-sm font-bold opacity-95">
+                Explanation goes here.
+              </p>
+            </div>
+          </div>
+
+          <button id="next-question-btn" onclick="nextQuestion()" class="btn-3d btn-gold w-full sm:w-auto px-6 py-3 rounded-xl font-display font-bold text-base sm:text-lg shrink-0 cursor-pointer">
+            NEXT QUESTION ➔
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. RESULT PAGE ==================== -->
+    <section id="view-result" class="hidden animate-pop w-full">
+      <div class="bg-white/10 backdrop-blur-lg border-2 border-white/25 rounded-3xl embed-card shadow-2xl text-center">
+        <div id="result-trophy-container" class="inline-block mb-2 animate-trophy">
+          <div class="w-16 h-16 sm:w-22 sm:h-22 mx-auto rounded-full bg-gradient-to-tr from-amber-400 to-yellow-200 flex items-center justify-center text-4xl sm:text-5xl shadow-xl border-4 border-white">
+            🏆
+          </div>
+        </div>
+
+        <div id="new-highscore-badge" class="hidden mb-1.5">
+          <span class="inline-block bg-gradient-to-r from-coralPink to-safariGold text-emerald-950 font-black text-xs uppercase tracking-widest px-3.5 py-1 rounded-full shadow-lg animate-bounce">
+            👑 NEW #1 JUNGLE CHAMPION! 👑
+          </span>
+        </div>
+
+        <h2 class="font-display text-2xl sm:text-4xl font-bold text-white mb-1">
+          Quest Complete, <span id="result-player-name" class="text-safariGold">Explorer</span>!
+        </h2>
+        <p id="result-motivation" class="text-sm sm:text-lg font-bold text-emerald-50 max-w-xl mx-auto mb-5">
+          Fantastic job! You conquered the Grammar Jungle!
+        </p>
+
+        <!-- Stats Grid -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3.5 mb-5">
+          <div class="bg-white text-slate-900 rounded-2xl p-3 sm:p-4 shadow-lg border-b-4 border-safariGold">
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-0.5">Total Score</div>
+            <div id="result-total-score" class="font-display text-2xl sm:text-3xl font-bold text-royalPurple">0</div>
+          </div>
+
+          <div class="bg-white text-slate-900 rounded-2xl p-3 sm:p-4 shadow-lg border-b-4 border-lagoonBlue">
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-0.5">Accuracy</div>
+            <div id="result-accuracy" class="font-display text-2xl sm:text-3xl font-bold text-lagoonBlue">0%</div>
+          </div>
+
+          <div class="bg-white text-slate-900 rounded-2xl p-3 sm:p-4 shadow-lg border-b-4 border-emerald-500">
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-0.5">Correct</div>
+            <div id="result-correct" class="font-display text-2xl sm:text-3xl font-bold text-emerald-600">0</div>
+          </div>
+
+          <div class="bg-white text-slate-900 rounded-2xl p-3 sm:p-4 shadow-lg border-b-4 border-coralPink">
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-0.5">Wrong</div>
+            <div id="result-wrong" class="font-display text-2xl sm:text-3xl font-bold text-rose-600">0</div>
+          </div>
+        </div>
+
+        <!-- Mini Leaderboard Preview -->
+        <div class="max-w-2xl mx-auto bg-black/25 border border-white/15 rounded-2xl p-3.5 sm:p-4 mb-5 text-left">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="font-display text-base sm:text-lg font-bold text-safariGold flex items-center gap-1.5">
+              <span>🏆</span> Top Explorers Leaderboard
+            </h3>
+            <button onclick="navigateTo('leaderboard')" class="text-xs font-extrabold underline text-sky-300 hover:text-white cursor-pointer">
+              View All
+            </button>
+          </div>
+          <div id="result-leaderboard-list" class="space-y-1.5"></div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+          <button onclick="restartQuiz()" class="btn-3d btn-gold w-full sm:w-auto px-7 py-3.5 rounded-2xl font-display font-bold text-lg sm:text-xl flex items-center justify-center gap-2 cursor-pointer">
+            <span>PLAY AGAIN</span>
+            <span>🔄</span>
+          </button>
+          <button onclick="navigateTo('learn')" class="btn-3d btn-purple w-full sm:w-auto px-6 py-3.5 rounded-2xl font-display font-bold text-base sm:text-lg flex items-center justify-center gap-2 cursor-pointer">
+            <span>REVIEW FIELD GUIDE</span>
+            <span>🗺️</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. LEADERBOARD PAGE ==================== -->
+    <section id="view-leaderboard" class="hidden animate-pop w-full">
+      <div class="bg-white/10 backdrop-blur-lg border-2 border-white/25 rounded-3xl embed-card shadow-2xl">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <div>
+            <span class="inline-block bg-safariGold text-emerald-950 text-[11px] font-black uppercase tracking-wider px-3 py-0.5 rounded-full mb-1">
+              🌟 Jungle Hall of Fame
+            </span>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">
+              Grammar Adventure Leaderboard
+            </h2>
+          </div>
+          <button onclick="navigateTo('welcome')" class="btn-3d btn-coral px-5 py-2.5 rounded-2xl font-display font-bold text-base cursor-pointer self-start sm:self-auto">
+            🎮 Play Quiz
+          </button>
+        </div>
+
+        <div id="full-leaderboard-list" class="space-y-2.5"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    /* ==========================================================================
+       1. EMBED AUTO-HEIGHT SYNC
+       ========================================================================== */
+    function notifyEmbedHeight() {
+      try {
+        const height = document.documentElement.scrollHeight;
+        if (window.parent && window.parent !== window) {
+          window.parent.postMessage({ type: 'setHeight', height: height }, '*');
+        }
+      } catch (e) {}
+    }
+
+    if (typeof ResizeObserver !== 'undefined') {
+      const ro = new ResizeObserver(() => notifyEmbedHeight());
+      ro.observe(document.body);
+    }
+
+    /* ==========================================================================
+       2. WEB AUDIO SYNTHESIZED SOUND EFFECTS (Zero external audio files needed)
+       ========================================================================== */
+    let audioCtx = null;
+    let isMuted = false;
+
+    function initAudio() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) {
+          audioCtx = new AudioContext();
+        }
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function toggleSound() {
+      isMuted = !isMuted;
+      const btn = document.getElementById('sound-toggle-btn');
+      btn.textContent = isMuted ? '🔇' : '🔊';
+      if (!isMuted) {
+        playSound('click');
+      }
+    }
+
+    function playSound(type) {
+      if (isMuted) return;
+      try {
+        initAudio();
+        if (!audioCtx) return;
+
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (type === 'click') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(560, now);
+          osc.frequency.exponentialRampToValueAtTime(820, now + 0.08);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+          osc.start(now);
+          osc.stop(now + 0.09);
+        } else if (type === 'correct') {
+          const notes = [587.33, 739.99, 880.00, 1174.66];
+          notes.forEach((freq, idx) => {
+            const o = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            o.type = 'triangle';
+            o.frequency.setValueAtTime(freq, now + idx * 0.065);
+            g.gain.setValueAtTime(0.18, now + idx * 0.065);
+            g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.065 + 0.24);
+            o.connect(g);
+            g.connect(audioCtx.destination);
+            o.start(now + idx * 0.065);
+            o.stop(now + idx * 0.065 + 0.25);
+          });
+        } else if (type === 'wrong') {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(210, now);
+          osc.frequency.linearRampToValueAtTime(145, now + 0.28);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+          osc.start(now);
+          osc.stop(now + 0.31);
+        } else if (type === 'tick') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(920, now);
+          gain.gain.setValueAtTime(0.05, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+          osc.start(now);
+          osc.stop(now + 0.05);
+        } else if (type === 'victory') {
+          const fanfare = [587.33, 739.99, 880.00, 1174.66, 880.00, 1174.66];
+          const times = [0, 0.1, 0.2, 0.32, 0.48, 0.62];
+          fanfare.forEach((freq, i) => {
+            const o = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            o.type = 'triangle';
+            o.frequency.setValueAtTime(freq, now + times[i]);
+            g.gain.setValueAtTime(0.2, now + times[i]);
+            g.gain.exponentialRampToValueAtTime(0.001, now + times[i] + 0.34);
+            o.connect(g);
+            g.connect(audioCtx.destination);
+            o.start(now + times[i]);
+            o.stop(now + times[i] + 0.35);
+          });
+        }
+      } catch (e) {}
+    }
+
+    /* ==========================================================================
+       3. CONFETTI CELEBRATION ENGINE
+       ========================================================================== */
+    const confettiCanvas = document.getElementById('confetti-canvas');
+    const cCtx = confettiCanvas.getContext('2d');
+    let confettiParticles = [];
+    let confettiAnimId = null;
+
+    function resizeConfetti() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeConfetti);
+    resizeConfetti();
+
+    function launchConfetti(count = 65) {
+      const colors = ['#FACC15', '#FB7185', '#38BDF8', '#34D399', '#A78BFA', '#FFFFFF'];
+      for (let i = 0; i < count; i++) {
+        confettiParticles.push({
+          x: Math.random() * confettiCanvas.width,
+          y: -20 - Math.random() * 100,
+          w: 7 + Math.random() * 7,
+          h: 5 + Math.random() * 5,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          vx: (Math.random() - 0.5) * 5.5,
+          vy: 2.8 + Math.random() * 4.5,
+          rot: Math.random() * 360,
+          vRot: (Math.random() - 0.5) * 12
+        });
+      }
+      if (!confettiAnimId) {
+        animateConfetti();
+      }
+    }
+
+    function animateConfetti() {
+      cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      confettiParticles.forEach((p) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.vRot;
+        cCtx.save();
+        cCtx.translate(p.x, p.y);
+        cCtx.rotate((p.rot * Math.PI) / 180);
+        cCtx.fillStyle = p.color;
+        cCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        cCtx.restore();
+      });
+      confettiParticles = confettiParticles.filter((p) => p.y < confettiCanvas.height + 30);
+      if (confettiParticles.length > 0) {
+        confettiAnimId = requestAnimationFrame(animateConfetti);
+      } else {
+        confettiAnimId = null;
+      }
+    }
+
+    /* ==========================================================================
+       4. LEARNING SECTION CONTENT (Fresh Jungle & Safari Examples)
+       ========================================================================== */
+    const LESSONS_DATA = [
+      {
+        badge: 'Stop 1 • Grammar Map',
+        badgeColor: 'bg-emerald-100 text-emerald-900',
+        title: 'What are Parts of Speech?',
+        subtitle: 'Every word in a sentence plays an important role!',
+        description: '<strong>Parts of Speech</strong> are word families that tell us how each word functions in a sentence. English has <strong>8 main Parts of Speech</strong>.',
+        illustration: `
+          <svg viewBox="0 0 220 135" class="w-40 h-28 mx-auto">
+            <rect x="14" y="14" width="88" height="44" rx="12" fill="#059669"/>
+            <text x="58" y="41" text-anchor="middle" fill="#FFF" font-family="Fredoka" font-size="14" font-weight="bold">NOUN</text>
+            <rect x="116" y="14" width="88" height="44" rx="12" fill="#7C3AED"/>
+            <text x="160" y="41" text-anchor="middle" fill="#FFF" font-family="Fredoka" font-size="14" font-weight="bold">VERB</text>
+            <rect x="14" y="72" width="88" height="44" rx="12" fill="#F43F5E"/>
+            <text x="58" y="99" text-anchor="middle" fill="#FFF" font-family="Fredoka" font-size="13" font-weight="bold">ADJECTIVE</text>
+            <rect x="116" y="72" width="88" height="44" rx="12" fill="#0284C7"/>
+            <text x="160" y="99" text-anchor="middle" fill="#FFF" font-family="Fredoka" font-size="14" font-weight="bold">ADVERB</text>
+          </svg>
+        `,
+        cards: [
+          { label: '1. Noun', desc: 'Names a person, place, animal, thing, or idea (monkey, island)' },
+          { label: '2. Pronoun', desc: 'Takes the place of a noun (we, she, he, they)' },
+          { label: '3. Verb', desc: 'Shows an action or state (climb, explore, is)' },
+          { label: '4. Adjective', desc: 'Describes a noun (brave, green, huge)' },
+          { label: '5. Adverb', desc: 'Describes a verb or adjective (carefully, fast)' },
+          { label: '6. Preposition', desc: 'Shows location or time (under, across, near)' },
+          { label: '7. Conjunction', desc: 'Connects words or clauses (and, but, so)' },
+          { label: '8. Interjection', desc: 'Shows sudden feeling (Hooray!, Look!, Ouch!)' }
+        ],
+        examples: [
+          '"<span class="bg-emerald-200 text-emerald-950 px-1.5 rounded font-bold">Leo</span> (Noun) <span class="bg-purple-200 text-purple-950 px-1.5 rounded font-bold">spotted</span> (Verb) <span class="bg-rose-200 text-rose-950 px-1.5 rounded font-bold">colorful</span> (Adjective) <span class="bg-emerald-200 text-emerald-950 px-1.5 rounded font-bold">parrots</span> (Noun)."'
+        ]
+      },
+      {
+        badge: 'Stop 2 • Naming Words',
+        badgeColor: 'bg-purple-100 text-purple-900',
+        title: 'What is a Noun?',
+        subtitle: 'Nouns name people, places, animals, things, and ideas!',
+        description: 'A <strong>Noun</strong> is a naming word. Whenever you name a <strong>person</strong>, a <strong>place</strong>, an <strong>animal</strong>, an <strong>object</strong>, or an <strong>idea/feeling</strong>, you are using a noun.',
+        illustration: `
+          <svg viewBox="0 0 240 125" class="w-44 h-26 mx-auto">
+            <circle cx="45" cy="52" r="25" fill="#FEF08A"/>
+            <text x="45" y="60" text-anchor="middle" font-size="24">🧑‍🌾</text>
+            <text x="45" y="96" text-anchor="middle" font-family="Fredoka" font-size="12" font-weight="bold" fill="#064E3B">Person</text>
+
+            <circle cx="120" cy="52" r="25" fill="#BAE6FD"/>
+            <text x="120" y="60" text-anchor="middle" font-size="24">🏝️</text>
+            <text x="120" y="96" text-anchor="middle" font-family="Fredoka" font-size="12" font-weight="bold" fill="#064E3B">Place</text>
+
+            <circle cx="195" cy="52" r="25" fill="#FBCFE8"/>
+            <text x="195" y="60" text-anchor="middle" font-size="24">🧭</text>
+            <text x="195" y="96" text-anchor="middle" font-family="Fredoka" font-size="12" font-weight="bold" fill="#064E3B">Thing</text>
+          </svg>
+        `,
+        cards: [
+          { label: '🧭 Person', desc: 'explorer, ranger, captain, Maya, friend' },
+          { label: '🏝️ Place', desc: 'island, jungle, museum, Bandung, zoo' },
+          { label: '🐒 Animal & Thing', desc: 'tiger, compass, backpack, camera, boat' },
+          { label: '✨ Idea / Feeling', desc: 'bravery, joy, wisdom, peace' }
+        ],
+        examples: [
+          'The <span class="bg-amber-200 text-amber-950 px-1.5 rounded font-bold">ranger</span> carried a <span class="bg-amber-200 text-amber-950 px-1.5 rounded font-bold">compass</span> through the <span class="bg-amber-200 text-amber-950 px-1.5 rounded font-bold">forest</span>.'
+        ]
+      },
+      {
+        badge: 'Stop 3 • Special Capital Names',
+        badgeColor: 'bg-amber-100 text-amber-900',
+        title: 'Proper Nouns',
+        subtitle: 'Special names that ALWAYS begin with a CAPITAL letter!',
+        description: 'A <strong>Proper Noun</strong> names a specific person, place, day, month, or holiday. Because it is a special title, it <strong>always starts with a capital letter</strong>.',
+        illustration: `
+          <svg viewBox="0 0 240 125" class="w-44 h-26 mx-auto">
+            <rect x="18" y="16" width="204" height="92" rx="16" fill="#FEF3C7" stroke="#D97706" stroke-width="4"/>
+            <text x="120" y="50" text-anchor="middle" font-family="Fredoka" font-size="20" font-weight="bold" fill="#92400E">Maya • Surabaya</text>
+            <text x="120" y="78" text-anchor="middle" font-family="Fredoka" font-size="17" font-weight="bold" fill="#B45309">Sunday • Komodo Island</text>
+            <text x="120" y="98" text-anchor="middle" font-family="Nunito" font-size="10" font-weight="800" fill="#78350F">CAPITAL LETTER EVERY TIME!</text>
+          </svg>
+        `,
+        cards: [
+          { label: '🌟 Specific People', desc: 'Maya, Kevin, Rina, Sir Isaac Newton' },
+          { label: '🗺️ Specific Places', desc: 'Surabaya, Komodo Island, Singapore, Asia' },
+          { label: '📅 Days & Months', desc: 'Sunday, Wednesday, July, October' },
+          { label: '🏛️ Special Landmarks', desc: 'Prambanan Temple, Amazon River' }
+        ],
+        examples: [
+          '<span class="bg-amber-200 text-amber-950 px-1.5 rounded font-bold">Kevin</span> sailed to <span class="bg-amber-200 text-amber-950 px-1.5 rounded font-bold">Komodo Island</span> on <span class="bg-amber-200 text-amber-950 px-1.5 rounded font-bold">Saturday</span>.'
+        ]
+      },
+      {
+        badge: 'Stop 4 • General Names',
+        badgeColor: 'bg-sky-100 text-sky-900',
+        title: 'Common Nouns',
+        subtitle: 'Everyday general names written in lowercase!',
+        description: 'A <strong>Common Noun</strong> is a general, everyday name for any person, place, animal, or thing. It is written in <strong>lowercase</strong> unless it starts a sentence.',
+        illustration: `
+          <svg viewBox="0 0 240 125" class="w-44 h-26 mx-auto">
+            <rect x="18" y="16" width="204" height="92" rx="16" fill="#E0F2FE" stroke="#0284C7" stroke-width="4"/>
+            <text x="120" y="50" text-anchor="middle" font-family="Fredoka" font-size="20" font-weight="bold" fill="#0369A1">boy • island • tiger</text>
+            <text x="120" y="78" text-anchor="middle" font-family="Fredoka" font-size="17" font-weight="bold" fill="#0284C7">bridge • tent • river</text>
+            <text x="120" y="98" text-anchor="middle" font-family="Nunito" font-size="10" font-weight="800" fill="#0C4A6E">general naming words</text>
+          </svg>
+        `,
+        cards: [
+          { label: '👦 Common vs Proper', desc: '"boy" (Common) vs "Kevin" (Proper)' },
+          { label: '🏝️ Common vs Proper', desc: '"island" (Common) vs "Bali" (Proper)' },
+          { label: '🌊 Common vs Proper', desc: '"river" (Common) vs "Amazon River" (Proper)' },
+          { label: '📆 Common vs Proper', desc: '"day" (Common) vs "Sunday" (Proper)' }
+        ],
+        examples: [
+          'A young <span class="bg-sky-200 text-sky-950 px-1.5 rounded font-bold">explorer</span> crossed the wooden <span class="bg-sky-200 text-sky-950 px-1.5 rounded font-bold">bridge</span> near the <span class="bg-sky-200 text-sky-950 px-1.5 rounded font-bold">waterfall</span>.'
+        ]
+      },
+      {
+        badge: 'Stop 5 • Group Treasures',
+        badgeColor: 'bg-rose-100 text-rose-900',
+        title: 'Collective Nouns',
+        subtitle: 'One single noun that represents an entire GROUP!',
+        description: 'A <strong>Collective Noun</strong> is a special noun that names a <strong>group of people, animals, or things</strong> acting together as one unit.',
+        illustration: `
+          <svg viewBox="0 0 240 125" class="w-44 h-26 mx-auto">
+            <rect x="18" y="16" width="204" height="92" rx="16" fill="#FFE4E6" stroke="#E11D48" stroke-width="4"/>
+            <text x="120" y="50" text-anchor="middle" font-size="24">🦁🦁 🐝🐝 🚢🚢</text>
+            <text x="120" y="78" text-anchor="middle" font-family="Fredoka" font-size="18" font-weight="bold" fill="#9F1239">pride • swarm • fleet</text>
+            <text x="120" y="98" text-anchor="middle" font-family="Nunito" font-size="10" font-weight="800" fill="#881337">ONE WORD = WHOLE GROUP</text>
+          </svg>
+        `,
+        cards: [
+          { label: '🦁 Animal Groups', desc: 'a pride of lions, a swarm of bees, a pack of wolves' },
+          { label: '👥 People Groups', desc: 'a crew of sailors, a choir of singers, a crowd' },
+          { label: '🌸 Object Groups', desc: 'a bouquet of flowers, a stack of books, a fleet of ships' },
+          { label: '🐒 Jungle Groups', desc: 'a troop of monkeys, a herd of elephants' }
+        ],
+        examples: [
+          'A <span class="bg-rose-200 text-rose-950 px-1.5 rounded font-bold">pride</span> of lions slept peacefully under the shady tree!'
+        ]
+      }
+    ];
+
+    let currentLessonIdx = 0;
+
+    function selectLessonTab(idx) {
+      playSound('click');
+      currentLessonIdx = idx;
+      const lesson = LESSONS_DATA[idx];
+
+      document.querySelectorAll('.lesson-tab-btn').forEach((btn, i) => {
+        if (i === idx) {
+          btn.className = 'lesson-tab-btn px-3 py-2 rounded-xl font-extrabold text-xs sm:text-sm transition cursor-pointer bg-safariGold text-emerald-950 shadow-md scale-105';
+        } else {
+          btn.className = 'lesson-tab-btn px-3 py-2 rounded-xl font-extrabold text-xs sm:text-sm transition cursor-pointer bg-white/15 text-white hover:bg-white/25';
+        }
+      });
+
+      const cardsHtml = lesson.cards.map(c => `
+        <div class="bg-slate-50 border-2 border-slate-200/80 rounded-xl p-2.5 sm:p-3 hover:border-jungleEmerald transition">
+          <div class="font-display font-bold text-sm sm:text-base text-jungleEmerald">${c.label}</div>
+          <div class="text-xs sm:text-sm text-slate-600 font-semibold">${c.desc}</div>
+        </div>
+      `).join('');
+
+      const examplesHtml = lesson.examples.map(ex => `
+        <div class="flex items-center gap-2 bg-emerald-50 border border-emerald-200 rounded-xl px-3.5 py-2 text-xs sm:text-sm font-semibold text-slate-800">
+          <span class="text-base">🧭</span>
+          <div>${ex}</div>
+        </div>
+      `).join('');
+
+      document.getElementById('lesson-content-box').innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-center mb-4">
+          <div class="md:col-span-2">
+            <span class="inline-block ${lesson.badgeColor} text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full mb-1.5">
+              ${lesson.badge}
+            </span>
+            <h3 class="font-display text-xl sm:text-2xl font-bold text-slate-900 mb-0.5">${lesson.title}</h3>
+            <p class="text-royalPurple font-extrabold text-xs sm:text-sm mb-2">${lesson.subtitle}</p>
+            <p class="text-slate-700 text-xs sm:text-sm leading-relaxed font-semibold">${lesson.description}</p>
+          </div>
+          <div class="bg-slate-50 rounded-2xl p-3 border-2 border-dashed border-slate-200 flex items-center justify-center">
+            ${lesson.illustration}
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-3.5">
+          ${cardsHtml}
+        </div>
+
+        <div class="space-y-1.5">
+          <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Safari Example:</div>
+          ${examplesHtml}
+        </div>
+      `;
+
+      document.getElementById('lesson-indicator').textContent = `Topic ${idx + 1} of ${LESSONS_DATA.length}`;
+      document.getElementById('prev-lesson-btn').disabled = idx === 0;
+      document.getElementById('next-lesson-btn').disabled = idx === LESSONS_DATA.length - 1;
+      notifyEmbedHeight();
+    }
+
+    function changeLessonTab(delta) {
+      const next = currentLessonIdx + delta;
+      if (next >= 0 && next < LESSONS_DATA.length) {
+        selectLessonTab(next);
+      }
+    }
+
+    /* ==========================================================================
+       5. BRAND-NEW QUESTION BANK (24 Fresh Questions across 5 Formats)
+       ========================================================================== */
+    const QUESTION_BANK = [
+      // --- MULTIPLE CHOICE ---
+      {
+        type: 'multiple_choice',
+        typeLabel: 'Multiple Choice',
+        instruction: 'Choose the noun from the choices below',
+        question: 'Which of the following is a noun?',
+        options: ['Compass', 'Slowly', 'Brave', 'Climb'],
+        answer: 'Compass',
+        explanation: '"Compass" is a noun because it names a navigation object. "Slowly" is an adverb, "Brave" is an adjective, and "Climb" is a verb.'
+      },
+      {
+        type: 'multiple_choice',
+        typeLabel: 'Multiple Choice',
+        instruction: 'Select the accurate grammar rule',
+        question: 'What is a proper noun?',
+        options: [
+          'A specific name of a person, place, or day that begins with a capital letter',
+          'A general word for any animal or plant in the forest',
+          'An action word that tells what someone is doing',
+          'A word that describes the color or size of an object'
+        ],
+        answer: 'A specific name of a person, place, or day that begins with a capital letter',
+        explanation: 'Proper nouns name specific people, places, or days (like Maya, Surabaya, or Sunday) and always begin with a capital letter.'
+      },
+      {
+        type: 'multiple_choice',
+        typeLabel: 'Multiple Choice',
+        instruction: 'Find the Common Noun',
+        question: 'Which word is a common noun?',
+        options: ['waterfall', 'Singapore', 'October', 'Kevin'],
+        answer: 'waterfall',
+        explanation: '"waterfall" is a general name for a natural place, so it is a common noun. Singapore, October, and Kevin are proper nouns.'
+      },
+      {
+        type: 'multiple_choice',
+        typeLabel: 'Multiple Choice',
+        instruction: 'Find the Collective Noun',
+        question: 'Which of the following is a collective noun?',
+        options: ['herd', 'tiger', 'Bandung', 'swim'],
+        answer: 'herd',
+        explanation: '"herd" is a collective noun because it names a group of elephants, cows, or deer together.'
+      },
+      {
+        type: 'multiple_choice',
+        typeLabel: 'Multiple Choice',
+        instruction: 'Identify the group word',
+        question: 'Which word names a group of sailors working on a ship: crew, anchor, or wave?',
+        options: ['crew', 'anchor', 'wave', 'island'],
+        answer: 'crew',
+        explanation: '"crew" is a collective noun representing a group of sailors or workers operating together.'
+      },
+      {
+        type: 'multiple_choice',
+        typeLabel: 'Multiple Choice',
+        instruction: 'Parts of Speech Explorer',
+        question: 'In the sentence "The parrot speaks loudly", which word is a NOUN?',
+        options: ['parrot', 'speaks', 'loudly', 'The'],
+        answer: 'parrot',
+        explanation: '"parrot" is a noun because it names an animal. "speaks" is a verb, and "loudly" is an adverb.'
+      },
+      {
+        type: 'multiple_choice',
+        typeLabel: 'Multiple Choice',
+        instruction: 'Capitalization Rule',
+        question: 'Which of these words is a Proper Noun and needs a capital letter?',
+        options: ['sunday', 'jungle', 'camera', 'monkey'],
+        answer: 'sunday',
+        explanation: 'Days of the week like "Sunday" are Proper Nouns and must always start with a capital letter.'
+      },
+      {
+        type: 'multiple_choice',
+        typeLabel: 'Multiple Choice',
+        instruction: 'Safari Collective Nouns',
+        question: 'What is the correct collective noun for a group of lions?',
+        options: ['A pride of lions', 'A bouquet of lions', 'A fleet of lions', 'A stack of lions'],
+        answer: 'A pride of lions',
+        explanation: 'A group of lions is called a "pride" of lions!'
+      },
+
+      // --- TRUE OR FALSE ---
+      {
+        type: 'true_false',
+        typeLabel: 'True or False',
+        instruction: 'Decide if the grammar statement is True or False',
+        question: 'True or False: Common nouns like "island" and "river" are usually written in lowercase.',
+        options: ['True', 'False'],
+        answer: 'True',
+        explanation: 'True! Common nouns are general naming words and are only capitalized if they appear at the very start of a sentence.'
+      },
+      {
+        type: 'true_false',
+        typeLabel: 'True or False',
+        instruction: 'Decide if the grammar statement is True or False',
+        question: 'True or False: "Komodo Island" is a Common Noun.',
+        options: ['True', 'False'],
+        answer: 'False',
+        explanation: 'False! "Komodo Island" is the specific name of an island, so it is a Proper Noun.'
+      },
+      {
+        type: 'true_false',
+        typeLabel: 'True or False',
+        instruction: 'Decide if the grammar statement is True or False',
+        question: 'True or False: "Bravery" is a noun because it names an idea or quality.',
+        options: ['True', 'False'],
+        answer: 'True',
+        explanation: 'True! Nouns also name ideas, qualities, and feelings such as bravery, wisdom, and joy.'
+      },
+      {
+        type: 'true_false',
+        typeLabel: 'True or False',
+        instruction: 'Decide if the grammar statement is True or False',
+        question: 'True or False: "Swarm" and "choir" are Collective Nouns.',
+        options: ['True', 'False'],
+        answer: 'True',
+        explanation: 'True! A "swarm" is a group of bees, and a "choir" is a group of singers.'
+      },
+
+      // --- FILL IN THE BLANK ---
+      {
+        type: 'fill_blank',
+        typeLabel: 'Fill in the Blank',
+        instruction: 'Tap the correct Collective Noun to complete the sentence',
+        question: 'A busy ______ of bees buzzed around the yellow flowers.',
+        options: ['swarm', 'compass', 'quickly', 'bridge'],
+        answer: 'swarm',
+        explanation: '"swarm" is the collective noun for a large group of bees or insects.'
+      },
+      {
+        type: 'fill_blank',
+        typeLabel: 'Fill in the Blank',
+        instruction: 'Tap the correct Proper Noun to complete the sentence',
+        question: 'Our class will visit ______ next Wednesday.',
+        options: ['Bandung', 'city', 'village', 'sunny'],
+        answer: 'Bandung',
+        explanation: '"Bandung" is a specific city name (Proper Noun) that fits naturally after "visit".'
+      },
+      {
+        type: 'fill_blank',
+        typeLabel: 'Fill in the Blank',
+        instruction: 'Tap the correct Collective Noun to complete the sentence',
+        question: 'Rina gave her teacher a lovely ______ of roses.',
+        options: ['bouquet', 'herd', 'pack', 'crew'],
+        answer: 'bouquet',
+        explanation: 'We use the collective noun "bouquet" for a group of flowers arranged together.'
+      },
+      {
+        type: 'fill_blank',
+        typeLabel: 'Fill in the Blank',
+        instruction: 'Tap the correct Common Noun to complete the sentence',
+        question: 'The clever ______ swung from branch to branch in the tree.',
+        options: ['monkey', 'Explore', 'Green', 'July'],
+        answer: 'monkey',
+        explanation: '"monkey" is a common noun naming an animal.'
+      },
+
+      // --- IDENTIFY THE NOUN (Clickable words inside a sentence) ---
+      {
+        type: 'identify_word',
+        typeLabel: 'Identify the Noun',
+        instruction: 'Tap a PROPER NOUN in this sentence:',
+        question: 'Identify the proper noun in this sentence: "Maya visited Bali last summer."',
+        sentenceWords: ['Maya', 'visited', 'Bali', 'last', 'summer.'],
+        validAnswers: ['Maya', 'Bali'],
+        cleanAnswer: 'Maya / Bali',
+        explanation: 'Both "Maya" (specific person) and "Bali" (specific place) are Proper Nouns!'
+      },
+      {
+        type: 'identify_word',
+        typeLabel: 'Identify the Noun',
+        instruction: 'Tap the COLLECTIVE NOUN in this sentence:',
+        question: 'Click the group word in: "A pride of lions rested under the tree."',
+        sentenceWords: ['A', 'pride', 'of', 'lions', 'rested', 'under', 'the', 'tree.'],
+        validAnswers: ['pride'],
+        cleanAnswer: 'pride',
+        explanation: '"pride" is a Collective Noun because it refers to a group of lions as one unit.'
+      },
+      {
+        type: 'identify_word',
+        typeLabel: 'Identify the Noun',
+        instruction: 'Tap the PROPER NOUN naming a month:',
+        question: 'Click the month Proper Noun in the sentence:',
+        sentenceWords: ['Our', 'jungle', 'camp', 'starts', 'in', 'October.'],
+        validAnswers: ['October.'],
+        cleanAnswer: 'October',
+        explanation: '"October" is a Proper Noun because names of months always begin with a capital letter.'
+      },
+      {
+        type: 'identify_word',
+        typeLabel: 'Identify the Noun',
+        instruction: 'Tap the COMMON NOUN in the sentence below:',
+        question: 'Click the general object (Common Noun):',
+        sentenceWords: ['Kevin', 'packed', 'his', 'camera', 'on', 'Sunday.'],
+        validAnswers: ['camera'],
+        cleanAnswer: 'camera',
+        explanation: '"camera" is a Common Noun (general thing), while "Kevin" and "Sunday" are Proper Nouns.'
+      },
+      {
+        type: 'identify_word',
+        typeLabel: 'Identify the Noun',
+        instruction: 'Tap the NOUN in this short sentence:',
+        question: 'Which word names a place/thing?',
+        sentenceWords: ['The', 'wooden', 'boat', 'sailed', 'fast.'],
+        validAnswers: ['boat'],
+        cleanAnswer: 'boat',
+        explanation: '"boat" is a noun (a thing). "wooden" is an adjective, "sailed" is a verb, and "fast" is an adverb.'
+      },
+
+      // --- CATEGORIZE THE WORDS ---
+      {
+        type: 'categorize',
+        typeLabel: 'Categorize the Words',
+        instruction: 'Sort each word into its Noun category, then click Check!',
+        question: 'Classify these 3 words into Proper, Common, and Collective Nouns:',
+        items: [
+          { word: 'Surabaya', category: 'Proper Noun' },
+          { word: 'island', category: 'Common Noun' },
+          { word: 'herd', category: 'Collective Noun' }
+        ],
+        explanation: '"Surabaya" is a Proper Noun (specific city), "island" is a Common Noun (general place), and "herd" is a Collective Noun (group of animals).'
+      },
+      {
+        type: 'categorize',
+        typeLabel: 'Categorize the Words',
+        instruction: 'Sort each word into its Noun category, then click Check!',
+        question: 'Classify these 3 words into Proper, Common, and Collective Nouns:',
+        items: [
+          { word: 'Wednesday', category: 'Proper Noun' },
+          { word: 'compass', category: 'Common Noun' },
+          { word: 'choir', category: 'Collective Noun' }
+        ],
+        explanation: '"Wednesday" is a Proper Noun (specific day), "compass" is a Common Noun (general object), and "choir" is a Collective Noun (group of singers).'
+      },
+      {
+        type: 'categorize',
+        typeLabel: 'Categorize the Words',
+        instruction: 'Sort each word into its Noun category, then click Check!',
+        question: 'Classify these 3 words into Proper, Common, and Collective Nouns:',
+        items: [
+          { word: 'Amazon River', category: 'Proper Noun' },
+          { word: 'forest', category: 'Common Noun' },
+          { word: 'crew', category: 'Collective Noun' }
+        ],
+        explanation: '"Amazon River" is a Proper Noun (specific river), "forest" is a Common Noun (general place), and "crew" is a Collective Noun (group of sailors).'
+      }
+    ];
+
+    /* ==========================================================================
+       6. SAFE LEADERBOARD STORAGE (Works in both standalone & sandboxed embeds)
+       ========================================================================== */
+    const TOTAL_QUESTIONS_PER_GAME = 20;
+    const LEADERBOARD_KEY = 'grammar_adventure_jungle_lb_v1';
+
+    const DEFAULT_LEADERBOARD = [
+      { name: 'Ranger Leo', score: 15800, accuracy: 95 },
+      { name: 'Maya', score: 13600, accuracy: 85 },
+      { name: 'Kevin', score: 11900, accuracy: 80 },
+      { name: 'Rina', score: 9800, accuracy: 70 }
+    ];
+
+    let memoryLeaderboard = [...DEFAULT_LEADERBOARD];
+
+    function getLeaderboard() {
+      try {
+        const raw = window.localStorage.getItem(LEADERBOARD_KEY);
+        if (!raw) {
+          window.localStorage.setItem(LEADERBOARD_KEY, JSON.stringify(DEFAULT_LEADERBOARD));
+          return [...DEFAULT_LEADERBOARD];
+        }
+        const parsed = JSON.parse(raw);
+        memoryLeaderboard = parsed;
+        return parsed;
+      } catch (e) {
+        return [...memoryLeaderboard];
+      }
+    }
+
+    function saveScoreToLeaderboard(name, finalScore, accuracy) {
+      const board = getLeaderboard();
+      board.push({ name, score: finalScore, accuracy });
+      board.sort((a, b) => b.score - a.score);
+      const top10 = board.slice(0, 10);
+      memoryLeaderboard = top10;
+      try {
+        window.localStorage.setItem(LEADERBOARD_KEY, JSON.stringify(top10));
+      } catch (e) {}
+      return top10;
+    }
+
+    /* ==========================================================================
+       7. GAME STATE & NAVIGATION
+       ========================================================================== */
+    let playerName = '';
+    let sessionQuestions = [];
+    let currentQIndex = 0;
+    let score = 0;
+    let streak = 0;
+    let correctCount = 0;
+    let wrongCount = 0;
+    let timerInterval = null;
+    let timeLeft = 20;
+    let maxTime = 20;
+    let questionAnswered = false;
+    let categorizeSelections = {};
+
+    function navigateTo(viewName) {
+      playSound('click');
+      stopTimer();
+      ['welcome', 'learn', 'quiz', 'result', 'leaderboard'].forEach((v) => {
+        const el = document.getElementById(`view-${v}`);
+        if (el) el.classList.add('hidden');
+      });
+      const target = document.getElementById(`view-${viewName}`);
+      if (target) {
+        target.classList.remove('hidden');
+        target.classList.remove('animate-pop');
+        void target.offsetWidth;
+        target.classList.add('animate-pop');
+      }
+
+      if (viewName === 'learn') {
+        selectLessonTab(currentLessonIdx);
+      } else if (viewName === 'leaderboard') {
+        renderFullLeaderboard();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      notifyEmbedHeight();
+    }
+
+    function validateAndGetPlayerName() {
+      const input = document.getElementById('player-name-input');
+      const errorMsg = document.getElementById('name-error-msg');
+      const val = input.value.trim();
+      if (!val) {
+        errorMsg.classList.remove('hidden');
+        input.classList.add('border-coralPink', 'animate-shake');
+        playSound('wrong');
+        setTimeout(() => input.classList.remove('animate-shake'), 450);
+        input.focus();
+        return null;
+      }
+      errorMsg.classList.add('hidden');
+      input.classList.remove('border-coralPink');
+      playerName = val;
+      return val;
+    }
+
+    function handleStartGame() {
+      if (!validateAndGetPlayerName()) return;
+      startQuizSession();
+    }
+
+    function handleLearnFirst() {
+      const input = document.getElementById('player-name-input').value.trim();
+      if (input) playerName = input;
+      navigateTo('learn');
+    }
+
+    function handleStartGameFromLearn() {
+      if (!playerName) {
+        const inputVal = document.getElementById('player-name-input').value.trim();
+        playerName = inputVal || 'Jungle Explorer';
+      }
+      startQuizSession();
+    }
+
+    function restartQuiz() {
+      if (!playerName) playerName = 'Jungle Explorer';
+      startQuizSession();
+    }
+
+    /* ==========================================================================
+       8. QUIZ ENGINE: SHUFFLING, RENDERING, TIMER, SCORING & FEEDBACK
+       ========================================================================== */
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function startQuizSession() {
+      playSound('click');
+      score = 0;
+      streak = 0;
+      correctCount = 0;
+      wrongCount = 0;
+      currentQIndex = 0;
+
+      sessionQuestions = shuffleArray(QUESTION_BANK).slice(0, TOTAL_QUESTIONS_PER_GAME);
+      navigateTo('quiz');
+      renderCurrentQuestion();
+    }
+
+    function renderCurrentQuestion() {
+      questionAnswered = false;
+            const q = sessionQuestions[currentQIndex];
+      categorizeSelections = {};
+
+      document.getElementById('feedback-banner').classList.add('hidden');
+      document.getElementById('quiz-progress-text').textContent = `Question ${currentQIndex + 1} / ${sessionQuestions.length}`;
+      document.getElementById('quiz-type-badge').textContent = q.typeLabel;
+      document.getElementById('quiz-progress-bar').style.width = `${((currentQIndex + 1) / sessionQuestions.length) * 100}%`;
+      document.getElementById('question-instruction').textContent = q.instruction;
+      document.getElementById('question-text').textContent = q.question;
+      document.getElementById('streak-count').textContent = streak;
+      document.getElementById('live-score').textContent = score;
+
+      const card = document.getElementById('question-card');
+      card.classList.remove('animate-pop');
+      void card.offsetWidth;
+      card.classList.add('animate-pop');
+
+      document.getElementById('answer-area').innerHTML = '';
+
+      if (q.type === 'multiple_choice' || q.type === 'fill_blank') renderChoices(q, shuffleArray(q.options));
+      else if (q.type === 'true_false') renderChoices(q, q.options);
+      else if (q.type === 'identify_word') renderIdentify(q);
+      else if (q.type === 'categorize') renderCategorize(q);
+
+      startTimer(q.type === 'categorize' ? 30 : 20);
+      notifyEmbedHeight();
+    }
+
+    /* ---------- Answer renderers ---------- */
+    const BTN_BASE = 'option-card text-left font-extrabold text-sm sm:text-base px-4 py-3 rounded-2xl border-4 cursor-pointer ';
+    const OPTION_STYLES = [
+      'bg-emerald-50 border-emerald-300 text-emerald-900',
+      'bg-purple-50 border-purple-300 text-purple-900',
+      'bg-sky-50 border-sky-300 text-sky-900',
+      'bg-amber-50 border-amber-300 text-amber-900'
+    ];
+    const GOOD = 'bg-emerald-500 border-emerald-700 text-white';
+    const BAD = 'bg-rose-500 border-rose-700 text-white';
+
+    function renderChoices(q, opts) {
+      const grid = document.createElement('div');
+      grid.className = 'grid grid-cols-1 sm:grid-cols-2 gap-2.5';
+      opts.forEach((opt, i) => {
+        const b = document.createElement('button');
+        b.className = BTN_BASE + OPTION_STYLES[i % 4];
+        b.textContent = opt;
+        b.onclick = () => {
+          if (questionAnswered) return;
+          const ok = opt === q.answer;
+          grid.querySelectorAll('button').forEach((x) => {
+            if (x.textContent === q.answer) x.className = BTN_BASE + GOOD;
+            else if (x === b && !ok) x.className = BTN_BASE + BAD;
+          });
+          resolveAnswer(ok, q);
+        };
+        grid.appendChild(b);
+      });
+      document.getElementById('answer-area').appendChild(grid);
+    }
+
+    function renderIdentify(q) {
+      const wrap = document.createElement('div');
+      wrap.className = 'flex flex-wrap justify-center gap-2.5';
+      const base = 'option-card px-3.5 py-2 rounded-xl border-4 font-extrabold text-base sm:text-xl cursor-pointer ';
+      q.sentenceWords.forEach((w) => {
+        const b = document.createElement('button');
+        b.className = base + 'bg-slate-50 border-slate-300 text-slate-800';
+        b.textContent = w;
+        b.onclick = () => {
+          if (questionAnswered) return;
+          const ok = q.validAnswers.includes(w);
+          wrap.querySelectorAll('button').forEach((x) => {
+            if (q.validAnswers.includes(x.textContent)) x.className = base + GOOD;
+            else if (x === b && !ok) x.className = base + BAD;
+          });
+          resolveAnswer(ok, q);
+        };
+        wrap.appendChild(b);
+      });
+      document.getElementById('answer-area').appendChild(wrap);
+    }
+
+    function renderCategorize(q) {
+      const cats = ['Proper Noun', 'Common Noun', 'Collective Noun'];
+      const area = document.getElementById('answer-area');
+      const list = document.createElement('div');
+      list.className = 'space-y-3';
+      const cbase = 'option-card px-3 py-2 rounded-xl border-4 font-extrabold text-xs sm:text-sm cursor-pointer ';
+      const idle = 'bg-slate-50 border-slate-300 text-slate-700';
+      const picked = 'bg-royalPurple border-purple-900 text-white';
+
+      shuffleArray(q.items).forEach((item) => {
+        const row = document.createElement('div');
+        row.className = 'bg-slate-50 border-2 border-slate-200 rounded-2xl p-3 flex flex-col sm:flex-row sm:items-center gap-2';
+        const label = document.createElement('div');
+        label.className = 'font-display font-bold text-lg text-slate-900 sm:w-40 shrink-0';
+        label.textContent = item.word;
+        const btns = document.createElement('div');
+        btns.className = 'flex flex-wrap gap-2';
+        cats.forEach((c) => {
+          const b = document.createElement('button');
+          b.className = cbase + idle;
+          b.textContent = c;
+          b.onclick = () => {
+            if (questionAnswered) return;
+            playSound('click');
+            categorizeSelections[item.word] = c;
+            btns.querySelectorAll('button').forEach((x) => {
+              x.className = cbase + (x === b ? picked : idle);
+            });
+          };
+          btns.appendChild(b);
+        });
+        row.appendChild(label);
+        row.appendChild(btns);
+        list.appendChild(row);
+      });
+
+      const check = document.createElement('button');
+      check.className = 'btn-3d btn-lagoon mt-4 w-full sm:w-auto px-8 py-3 rounded-2xl font-display font-bold text-lg cursor-pointer';
+      check.textContent = 'CHECK! ✅';
+      check.onclick = () => {
+        if (questionAnswered) return;
+        if (Object.keys(categorizeSelections).length < q.items.length) {
+          playSound('wrong');
+          check.classList.add('animate-shake');
+          setTimeout(() => check.classList.remove('animate-shake'), 450);
+          return;
+        }
+        let allOk = true;
+        const rows = list.children;
+        q.items.forEach((item) => {
+          if (categorizeSelections[item.word] !== item.category) allOk = false;
+        });
+        Array.from(rows).forEach((row) => {
+          const word = row.firstChild.textContent;
+          const item = q.items.find((it) => it.word === word);
+          row.querySelectorAll('button').forEach((x) => {
+            if (x.textContent === item.category) x.className = cbase + GOOD;
+            else if (x.textContent === categorizeSelections[word]) x.className = cbase + BAD;
+          });
+        });
+        resolveAnswer(allOk, q);
+      };
+      area.appendChild(list);
+      area.appendChild(check);
+    }
+
+    /* ---------- Timer ---------- */
+    function stopTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    function updateTimerUI() {
+      const pct = (timeLeft / maxTime) * 100;
+      const bar = document.getElementById('timer-bar');
+      bar.style.width = pct + '%';
+      bar.className = 'h-full rounded-full transition-all duration-100 ' +
+        (pct > 50 ? 'bg-emerald-400' : pct > 25 ? 'bg-amber-400' : 'bg-rose-500');
+      document.getElementById('timer-seconds').textContent = Math.ceil(timeLeft) + 's';
+    }
+
+    function startTimer(sec) {
+      stopTimer();
+      maxTime = sec;
+      timeLeft = sec;
+      updateTimerUI();
+      let lastTick = Math.ceil(timeLeft);
+      timerInterval = setInterval(() => {
+        timeLeft = Math.max(0, timeLeft - 0.1);
+        updateTimerUI();
+        if (timeLeft <= 5 && Math.ceil(timeLeft) !== lastTick) {
+          lastTick = Math.ceil(timeLeft);
+          playSound('tick');
+        }
+        if (timeLeft <= 0) resolveAnswer(false, sessionQuestions[currentQIndex], true);
+      }, 100);
+    }
+
+    /* ---------- Scoring & feedback ---------- */
+    function resolveAnswer(isCorrect, q, timedOut = false) {
+      if (questionAnswered) return;
+      questionAnswered = true;
+      stopTimer();
+      document.querySelectorAll('#answer-area button').forEach((b) => (b.disabled = true));
+
+      let points = 0;
+      if (isCorrect) {
+        streak++;
+        correctCount++;
+        points = 500 + Math.round((timeLeft / maxTime) * 500) + Math.min(streak - 1, 5) * 50;
+        score += points;
+        playSound('correct');
+        launchConfetti(25);
+      } else {
+        streak = 0;
+        wrongCount++;
+        playSound('wrong');
+        document.getElementById('question-card').classList.add('animate-shake');
+        setTimeout(() => document.getElementById('question-card').classList.remove('animate-shake'), 450);
+      }
+
+      document.getElementById('streak-count').textContent = streak;
+      document.getElementById('live-score').textContent = score;
+
+      const banner = document.getElementById('feedback-banner');
+      banner.className = 'mt-3 rounded-2xl sm:rounded-3xl p-4 sm:p-5 shadow-2xl border-4 animate-pop ' +
+        (isCorrect ? 'bg-emerald-500 border-emerald-200 text-white' : 'bg-rose-500 border-rose-200 text-white');
+      document.getElementById('feedback-icon').textContent = isCorrect ? '🎉' : timedOut ? '⏰' : '🙈';
+      document.getElementById('feedback-title').textContent = isCorrect
+        ? "Awesome! You're Correct!"
+        : timedOut ? "Time's Up!" : 'Oops! Not Quite!';
+      document.getElementById('feedback-points').textContent = isCorrect ? `+${points} pts` : '+0 pts';
+      document.getElementById('feedback-explanation').textContent = q.explanation;
+      document.getElementById('next-question-btn').textContent =
+        currentQIndex === sessionQuestions.length - 1 ? 'SEE RESULTS 🏆' : 'NEXT QUESTION ➔';
+
+      notifyEmbedHeight();
+      banner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function nextQuestion() {
+      playSound('click');
+      currentQIndex++;
+      if (currentQIndex >= sessionQuestions.length) showResult();
+      else renderCurrentQuestion();
+    }
+
+    /* ==========================================================================
+       9. RESULT & LEADERBOARD
+       ========================================================================== */
+    function showResult() {
+      stopTimer();
+      const total = sessionQuestions.length;
+      const accuracy = Math.round((correctCount / total) * 100);
+      const prevTop = getLeaderboard()[0];
+      const isNewTop = score > 0 && (!prevTop || score > prevTop.score);
+
+      saveScoreToLeaderboard(playerName, score, accuracy);
+
+      document.getElementById('result-player-name').textContent = playerName;
+      document.getElementById('result-total-score').textContent = score;
+      document.getElementById('result-accuracy').textContent = accuracy + '%';
+      document.getElementById('result-correct').textContent = correctCount;
+      document.getElementById('result-wrong').textContent = wrongCount;
+      document.getElementById('new-highscore-badge').classList.toggle('hidden', !isNewTop);
+      document.getElementById('result-motivation').textContent =
+        accuracy >= 90 ? 'Legendary! You are a true Grammar Champion! 🌟'
+        : accuracy >= 70 ? 'Great work! You know your nouns well! 🌴'
+        : accuracy >= 50 ? 'Good try! Review the Field Guide and go again! 🗺️'
+        : 'Keep exploring! Every explorer starts somewhere! 🧭';
+
+      renderLeaderboardInto('result-leaderboard-list', 5);
+      navigateTo('result');
+      playSound('victory');
+      launchConfetti(accuracy >= 70 ? 120 : 50);
+    }
+
+    function renderLeaderboardInto(elId, limit) {
+      const el = document.getElementById(elId);
+      el.innerHTML = '';
+      const medals = ['🥇', '🥈', '🥉'];
+      getLeaderboard().slice(0, limit).forEach((e, i) => {
+        const row = document.createElement('div');
+        const mine = e.name === playerName && e.score === score;
+        row.className = 'flex items-center justify-between gap-3 rounded-xl px-3 py-2 font-extrabold text-sm ' +
+          (mine ? 'bg-safariGold text-emerald-950' : 'bg-white/10 text-white');
+        const left = document.createElement('div');
+        left.className = 'flex items-center gap-2 min-w-0';
+        const rank = document.createElement('span');
+        rank.textContent = medals[i] || `#${i + 1}`;
+        const name = document.createElement('span');
+        name.className = 'truncate';
+        name.textContent = e.name;
+        left.appendChild(rank);
+        left.appendChild(name);
+        const right = document.createElement('div');
+        right.className = 'shrink-0';
+        right.textContent = `💎 ${e.score} · ${e.accuracy}%`;
+        row.appendChild(left);
+        row.appendChild(right);
+        el.appendChild(row);
+      });
+    }
+
+    function renderFullLeaderboard() {
+      renderLeaderboardInto('full-leaderboard-list', 10);
+    }
+
+    /* Init */
+    selectLessonTab(0);
+  </script>
+</body>
+</html>
